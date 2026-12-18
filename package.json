@@ -1,0 +1,77 @@
+{
+  "name": "@operation-leyline/cdk-platform",
+  "version": "0.1.0",
+  "description": "Reusable AWS CDK security, durability, and operational guardrail aspects, constructs, utilities, and cdk synth test helpers.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Operation-Leyline/cdk-platform.git"
+  },
+  "homepage": "https://github.com/Operation-Leyline/cdk-platform#readme",
+  "bugs": {
+    "url": "https://github.com/Operation-Leyline/cdk-platform/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "aws-cdk",
+    "cdk",
+    "aws",
+    "security",
+    "guardrails",
+    "aspects",
+    "dynamodb",
+    "oidc",
+    "cloudfront",
+    "sqs"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./aspects": {
+      "types": "./dist/aspects/index.d.ts",
+      "default": "./dist/aspects/index.js"
+    },
+    "./constructs": {
+      "types": "./dist/constructs/index.d.ts",
+      "default": "./dist/constructs/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test 'dist-test/test/**/*.test.js'"
+  },
+  "peerDependencies": {
+    "aws-cdk-lib": "^2.170.0",
+    "constructs": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk-lib": "^2.268.0",
+    "constructs": "^10.4.2",
+    "typescript": "~5.6.3"
+  }
+}
